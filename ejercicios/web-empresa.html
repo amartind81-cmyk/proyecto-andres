@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RedEX – Soluciones de Conectividad Avanzada | Cáceres</title>
+<meta name="description" content="Expertos en redes, ciberseguridad y soporte TI para PYMES en Cáceres y Extremadura. Monitorización 24/7, SLA garantizado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0f2040;
+    --blue: #1e5fe8;
+    --blue-bright: #2d78ff;
+    --blue-glow: rgba(30, 95, 232, 0.18);
+    --cyan: #00d4ff;
+    --cyan-dim: rgba(0, 212, 255, 0.12);
+    --white: #ffffff;
+    --off-white: #f0f4ff;
+    --grey: #8b9ab5;
+    --grey-light: #c8d3e8;
+    --card-bg: rgba(15, 32, 64, 0.6);
+    --card-border: rgba(30, 95, 232, 0.2);
+    --grid-line: rgba(30, 95, 232, 0.06);
+    --font-sans: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 5%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10, 22, 40, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(30, 95, 232, 0.15);
+    transition: border-color 0.3s;
+  }
+
+  .logo {
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: var(--blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-icon::before {
+    content: '';
+    position: absolute;
+    width: 10px; height: 10px;
+    border: 2px solid white;
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .logo-icon::after {
+    content: '';
+    position: absolute;
+    width: 22px; height: 22px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .logo span {
+    color: var(--cyan);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--grey-light);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--blue);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 500 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--blue-bright) !important;
+    transform: translateY(-1px);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 5% 80px;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(30,95,232,0.22) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  .hero-glow-2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    bottom: 0; left: 20%;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 680px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cyan-dim);
+    border: 1px solid rgba(0,212,255,0.25);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--cyan);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeInDown 0.6s ease forwards;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--cyan);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.7s 0.15s ease forwards;
+    opacity: 0;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--blue-bright);
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--grey-light);
+    line-height: 1.75;
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    animation: fadeInUp 0.7s 0.3s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.7s 0.45s ease forwards;
+    opacity: 0;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--blue);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 0 0 0 rgba(30,95,232,0);
+  }
+
+  .btn-primary:hover {
+    background: var(--blue-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(30,95,232,0.4);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--grey-light);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255,255,255,0.4);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    animation: fadeInUp 0.7s 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  .stat-item .num {
+    font-family: var(--font-mono);
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-item .num span {
+    color: var(--cyan);
+  }
+
+  .stat-item .label {
+    font-size: 0.8rem;
+    color: var(--grey);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(480px, 42vw);
+    animation: fadeInUp 1s 0.5s ease forwards;
+    opacity: 0;
+  }
+
+  .network-canvas {
+    width: 100%;
+    aspect-ratio: 1;
+    position: relative;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 5%;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--cyan);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-intro {
+    font-size: 1.05rem;
+    color: var(--grey-light);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 3.5rem;
+  }
+
+  /* SERVICIOS */
+  #servicios { background: transparent; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: rgba(30,95,232,0.12);
+    border: 1px solid rgba(30,95,232,0.12);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--navy);
+    padding: 2.5rem;
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    background: var(--navy-mid);
+  }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--blue-glow);
+    border: 1px solid rgba(30,95,232,0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.7rem;
+    letter-spacing: -0.01em;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--grey);
+    line-height: 1.7;
+  }
+
+  .service-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--blue-bright);
+    background: rgba(30,95,232,0.1);
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* COMO TRABAJAMOS */
+  #proceso {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(30,95,232,0.1);
+    border-bottom: 1px solid rgba(30,95,232,0.1);
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    position: relative;
+  }
+
+  .process-step {
+    padding: 2rem 1.5rem;
+    position: relative;
+    border-right: 1px solid rgba(30,95,232,0.12);
+  }
+
+  .process-step:last-child { border-right: none; }
+
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: rgba(30,95,232,0.18);
+    line-height: 1;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .process-step h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: var(--white);
+  }
+
+  .process-step p {
+    font-size: 0.85rem;
+    color: var(--grey);
+    line-height: 1.65;
+  }
+
+  /* PRECIOS */
+  #precios {}
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .pricing-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    transition: border-color 0.25s, transform 0.25s;
+    backdrop-filter: blur(8px);
+  }
+
+  .pricing-card:hover {
+    border-color: rgba(30,95,232,0.5);
+    transform: translateY(-4px);
+  }
+
+  .pricing-card.featured {
+    border-color: var(--blue);
+    background: rgba(30,95,232,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-card.featured::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+  }
+
+  .pricing-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--grey);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .featured .pricing-label {
+    color: var(--cyan);
+  }
+
+  .featured-badge {
+    background: rgba(0,212,255,0.12);
+    color: var(--cyan);
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(0,212,255,0.2);
+  }
+
+  .price {
+    margin: 1rem 0;
+  }
+
+  .price-amount {
+    font-family: var(--font-mono);
+    font-size: 2.6rem;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .price-amount small {
+    font-size: 1rem;
+    color: var(--grey);
+    font-weight: 400;
+  }
+
+  .price-note {
+    font-size: 0.8rem;
+    color: var(--grey);
+    margin-top: 4px;
+  }
+
+  .pricing-features {
+    list-style: none;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .pricing-features li {
+    font-size: 0.88rem;
+    color: var(--grey-light);
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pricing-features li::before {
+    content: '→';
+    color: var(--blue-bright);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .pricing-cta {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .pricing-cta-outline {
+    border: 1px solid rgba(30,95,232,0.4);
+    color: var(--grey-light);
+  }
+
+  .pricing-cta-outline:hover {
+    border-color: var(--blue);
+    color: var(--white);
+    background: var(--blue-glow);
+  }
+
+  .pricing-cta-solid {
+    background: var(--blue);
+    color: var(--white);
+    border: 1px solid var(--blue);
+  }
+
+  .pricing-cta-solid:hover {
+    background: var(--blue-bright);
+    box-shadow: 0 6px 24px rgba(30,95,232,0.4);
+  }
+
+  /* POR QUÉ NOSOTROS */
+  #nosotros {}
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .why-visual {
+    position: relative;
+  }
+
+  .terminal {
+    background: #080f1e;
+    border: 1px solid rgba(30,95,232,0.25);
+    border-radius: 12px;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  .terminal-bar {
+    background: rgba(30,95,232,0.1);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(30,95,232,0.15);
+  }
+
+  .terminal-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .terminal-body {
+    padding: 1.5rem;
+    line-height: 2;
+  }
+
+  .t-dim { color: #4a5568; }
+  .t-blue { color: #60a5fa; }
+  .t-green { color: #34d399; }
+  .t-cyan { color: var(--cyan); }
+  .t-white { color: var(--white); }
+  .t-orange { color: #fb923c; }
+
+  .why-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .why-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .why-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--blue-bright);
+    background: var(--blue-glow);
+    border: 1px solid rgba(30,95,232,0.3);
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .why-item h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--white);
+  }
+
+  .why-item p {
+    font-size: 0.85rem;
+    color: var(--grey);
+    line-height: 1.65;
+  }
+
+  /* ZONAS */
+  #zonas {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(30,95,232,0.1);
+    border-bottom: 1px solid rgba(30,95,232,0.1);
+  }
+
+  .zones-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .zone-pill {
+    background: rgba(30,95,232,0.08);
+    border: 1px solid rgba(30,95,232,0.2);
+    color: var(--grey-light);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .zone-pill:hover, .zone-pill.active {
+    background: var(--blue-glow);
+    border-color: var(--blue);
+    color: var(--white);
+  }
+
+  /* CONTACTO */
+  #contacto {}
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .contact-info p {
+    color: var(--grey);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .contact-icon {
+    width: 38px; height: 38px;
+    background: var(--blue-glow);
+    border: 1px solid rgba(30,95,232,0.25);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-item-label {
+    font-size: 0.72rem;
+    color: var(--grey);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+  }
+
+  .contact-item-value {
+    font-size: 0.9rem;
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .contact-form {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--grey);
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+  }
+
+  input, select, textarea {
+    width: 100%;
+    background: rgba(10,22,40,0.8);
+    border: 1px solid rgba(30,95,232,0.2);
+    border-radius: 8px;
+    padding: 11px 14px;
+    color: var(--white);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--grey); }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(30,95,232,0.15);
+  }
+
+  select option { background: var(--navy-mid); }
+
+  textarea { resize: vertical; min-height: 110px; }
+
+  .form-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .form-submit:hover {
+    background: var(--blue-bright);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(30,95,232,0.4);
+  }
+
+  .form-note {
+    font-size: 0.75rem;
+    color: var(--grey);
+    text-align: center;
+    margin-top: 0.8rem;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(30,95,232,0.1);
+    padding: 4rem 5% 2.5rem;
+    background: #060e1a;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand .logo {
+    margin-bottom: 1rem;
+    display: inline-flex;
+  }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    color: var(--grey);
+    line-height: 1.7;
+    max-width: 260px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--grey-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    font-family: var(--font-mono);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .footer-col a {
+    font-size: 0.85rem;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--white); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-bottom p {
+    font-size: 0.8rem;
+    color: var(--grey);
+  }
+
+  .footer-legal {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-legal a {
+    font-size: 0.8rem;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-legal a:hover { color: var(--white); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE NAV */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: rgba(10, 22, 40, 0.98);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(30,95,232,0.15);
+    padding: 1.5rem 5%;
+    z-index: 99;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mobile-nav.open { display: flex; }
+
+  .mobile-nav a {
+    color: var(--grey-light);
+    text-decoration: none;
+    font-size: 1.05rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .mobile-nav a:last-child {
+    border: none;
+    color: var(--cyan);
+    font-weight: 600;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-visual { order: -1; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    section { padding: 70px 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon"></div>
+    Red<span>EX</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Cómo trabajamos</a></li>
+    <li><a href="#precios">Tarifas</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#zonas">Zonas</a></li>
+    <li><a href="#contacto" class="nav-cta">Auditoría gratuita</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#servicios" onclick="closeMobileNav()">Servicios</a>
+  <a href="#proceso" onclick="closeMobileNav()">Cómo trabajamos</a>
+  <a href="#precios" onclick="closeMobileNav()">Tarifas</a>
+  <a href="#nosotros" onclick="closeMobileNav()">Nosotros</a>
+  <a href="#zonas" onclick="closeMobileNav()">Zonas de cobertura</a>
+  <a href="#contacto" onclick="closeMobileNav()">→ Auditoría gratuita</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Sistema activo · Monitorización 24/7</div>
+    <h1>Tu red, <em>sin interrupciones</em>.<br>Tu empresa, siempre conectada.</h1>
+    <p class="hero-desc">Consultoría, instalación y mantenimiento proactivo de redes para PYMES en Cáceres y Extremadura. Detectamos y resolvemos fallos antes de que afecten a tu negocio.</p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">
+        Solicitar auditoría gratuita →
+      </a>
+      <a href="#servicios" class="btn-secondary">
+        Ver servicios
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="num">&lt;<span>4</span>h</div>
+        <div class="label">Tiempo respuesta SLA</div>
+      </div>
+      <div class="stat-item">
+        <div class="num"><span>24</span>/7</div>
+        <div class="label">Monitorización activa</div>
+      </div>
+      <div class="stat-item">
+        <div class="num"><span>100</span>%</div>
+        <div class="label">Instalaciones certificadas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <svg class="network-canvas" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Connections -->
+      <line x1="200" y1="200" x2="80" y2="90" stroke="#1e5fe8" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+      <line x1="200" y1="200" x2="320" y2="90" stroke="#1e5fe8" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+      <line x1="200" y1="200" x2="80" y2="310" stroke="#1e5fe8" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+      <line x1="200" y1="200" x2="320" y2="310" stroke="#1e5fe8" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+      <line x1="200" y1="200" x2="200" y2="60" stroke="#00d4ff" stroke-width="1.5" opacity="0.6"/>
+      <line x1="200" y1="200" x2="340" y2="200" stroke="#1e5fe8" stroke-width="1" opacity="0.4"/>
+      <line x1="200" y1="200" x2="60" y2="200" stroke="#1e5fe8" stroke-width="1" opacity="0.4"/>
+      <!-- Outer nodes -->
+      <circle cx="80" cy="90" r="18" fill="#0f2040" stroke="#1e5fe8" stroke-width="1.5"/>
+      <circle cx="80" cy="90" r="6" fill="#1e5fe8"/>
+      <circle cx="320" cy="90" r="18" fill="#0f2040" stroke="#1e5fe8" stroke-width="1.5"/>
+      <circle cx="320" cy="90" r="6" fill="#1e5fe8"/>
+      <circle cx="80" cy="310" r="18" fill="#0f2040" stroke="#1e5fe8" stroke-width="1.5"/>
+      <circle cx="80" cy="310" r="6" fill="#1e5fe8"/>
+      <circle cx="320" cy="310" r="18" fill="#0f2040" stroke="#1e5fe8" stroke-width="1.5"/>
+      <circle cx="320" cy="310" r="6" fill="#1e5fe8"/>
+      <circle cx="200" cy="60" r="14" fill="#0f2040" stroke="#00d4ff" stroke-width="1.5"/>
+      <circle cx="200" cy="60" r="5" fill="#00d4ff"/>
+      <circle cx="340" cy="200" r="12" fill="#0f2040" stroke="#1e5fe8" stroke-width="1"/>
+      <circle cx="340" cy="200" r="4" fill="#1e5fe8" opacity="0.7"/>
+      <circle cx="60" cy="200" r="12" fill="#0f2040" stroke="#1e5fe8" stroke-width="1"/>
+      <circle cx="60" cy="200" r="4" fill="#1e5fe8" opacity="0.7"/>
+      <!-- Central rings -->
+      <circle cx="200" cy="200" r="70" stroke="#1e5fe8" stroke-width="0.5" stroke-dasharray="3 6" opacity="0.3"/>
+      <circle cx="200" cy="200" r="110" stroke="#1e5fe8" stroke-width="0.5" stroke-dasharray="2 8" opacity="0.15"/>
+      <!-- Central node -->
+      <circle cx="200" cy="200" r="38" fill="#0a1628" stroke="#1e5fe8" stroke-width="2"/>
+      <circle cx="200" cy="200" r="28" fill="rgba(30,95,232,0.15)" stroke="#1e5fe8" stroke-width="1" opacity="0.6"/>
+      <circle cx="200" cy="200" r="10" fill="#1e5fe8"/>
+      <circle cx="200" cy="200" r="6" fill="#00d4ff"/>
+      <!-- Animated pulse ring -->
+      <circle cx="200" cy="200" r="42" fill="none" stroke="#1e5fe8" stroke-width="1.5" opacity="0.4">
+        <animate attributeName="r" values="38;55;38" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.4;0;0.4" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Floating data packets -->
+      <circle r="3" fill="#00d4ff" opacity="0.9">
+        <animateMotion dur="3s" repeatCount="indefinite">
+          <mpath href="#path1"/>
+        </animateMotion>
+      </circle>
+      <circle r="3" fill="#1e5fe8" opacity="0.8">
+        <animateMotion dur="2.5s" begin="-1s" repeatCount="indefinite">
+          <mpath href="#path2"/>
+        </animateMotion>
+      </circle>
+      <defs>
+        <path id="path1" d="M200,200 L80,90"/>
+        <path id="path2" d="M200,200 L320,310"/>
+      </defs>
+    </svg>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-label">// servicios</div>
+  <h2>Todo lo que tu red necesita,<br>en un solo partner</h2>
+  <p class="section-intro">Desde el cableado estructurado hasta la ciberseguridad perimetral. Soluciones de nivel corporativo adaptadas al presupuesto de la PYME extremeña.</p>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-icon">🔌</div>
+      <h3>Instalación de redes LAN/WLAN</h3>
+      <p>Cableado estructurado Cat 6A, puntos de acceso Wi-Fi de cobertura total, armarios rack y certificación de cada punto de red instalado.</p>
+      <span class="service-tag">infraestructura</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛡️</div>
+      <h3>Ciberseguridad y firewall</h3>
+      <p>Configuración de firewalls Fortinet/Mikrotik, segmentación de redes con VLANs, backups automatizados 3-2-1 y protección ante ransomware.</p>
+      <span class="service-tag">seguridad</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📡</div>
+      <h3>Monitorización proactiva 24/7</h3>
+      <p>Software RMM en tiempo real que detecta caídas de nodos o saturación de red antes de que tu equipo lo note. SLA garantizado por contrato.</p>
+      <span class="service-tag">mantenimiento</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔐</div>
+      <h3>VPN y teletrabajo seguro</h3>
+      <p>Túneles VPN profesionales para acceso remoto seguro a los recursos de la empresa desde cualquier lugar, con gestión centralizada de accesos.</p>
+      <span class="service-tag">conectividad</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">☁️</div>
+      <h3>Servidores y nube (Azure/AWS)</h3>
+      <p>Virtualización con Proxmox, migración a entornos cloud, implementación de Microsoft 365 Business y backups off-site automatizados.</p>
+      <span class="service-tag">cloud</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔍</div>
+      <h3>Auditoría de seguridad</h3>
+      <p>Escaneo completo de vulnerabilidades, test de penetración básico (pentesting) y entrega de memoria técnica profesional al finalizar.</p>
+      <span class="service-tag">consultoría</span>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO TRABAJAMOS -->
+<section id="proceso">
+  <div class="section-label">// proceso</div>
+  <h2>De la auditoría a la tranquilidad,<br>en 4 pasos</h2>
+  <p class="section-intro">Un proceso claro, sin sorpresas y con presupuesto cerrado antes de empezar.</p>
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <span class="step-num">01</span>
+      <h3>Auditoría gratuita</h3>
+      <p>Visitamos tu empresa, escaneamos la red y detectamos vulnerabilidades sin coste para ti. Es nuestro punto de partida.</p>
+    </div>
+    <div class="process-step">
+      <span class="step-num">02</span>
+      <h3>Diseño y presupuesto</h3>
+      <p>Diseñamos la arquitectura de red óptima y te presentamos un presupuesto cerrado. Sin sorpresas al finalizar.</p>
+    </div>
+    <div class="process-step">
+      <span class="step-num">03</span>
+      <h3>Implementación</h3>
+      <p>Instalación física y configuración completa. Preferimos trabajar fuera de tu horario comercial para no interrumpir tu actividad.</p>
+    </div>
+    <div class="process-step">
+      <span class="step-num">04</span>
+      <h3>Soporte continuo</h3>
+      <p>Activamos la monitorización 24/7 y entregamos la documentación técnica. Tu red queda en nuestras manos de forma proactiva.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios">
+  <div class="section-label">// tarifas</div>
+  <h2>Precios claros,<br>sin letra pequeña</h2>
+  <p class="section-intro">Tres modalidades para adaptarse a cualquier necesidad. Todos los precios sin IVA.</p>
+  <div class="pricing-grid reveal">
+    <div class="pricing-card">
+      <div class="pricing-label">Consultoría puntual</div>
+      <div class="price">
+        <div class="price-amount">55€ <small>/ hora</small></div>
+        <div class="price-note">Mínimo 1 hora · Desplazamiento incluido en Cáceres</div>
+      </div>
+      <ul class="pricing-features">
+        <li>Diagnóstico y resolución de averías</li>
+        <li>Configuración de equipos</li>
+        <li>Diseño de arquitecturas de red</li>
+        <li>Asesoramiento técnico</li>
+      </ul>
+      <a href="#contacto" class="pricing-cta pricing-cta-outline">Solicitar presupuesto</a>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="pricing-label">Mantenimiento SLA <span class="featured-badge">Más popular</span></div>
+      <div class="price">
+        <div class="price-amount">150€ <small>/ mes</small></div>
+        <div class="price-note">Pack básico · Hasta 5 puestos + servidor</div>
+      </div>
+      <ul class="pricing-features">
+        <li>Monitorización proactiva 24/7</li>
+        <li>Respuesta garantizada en &lt;4 horas</li>
+        <li>Mantenimiento preventivo mensual</li>
+        <li>Gestión remota de incidencias</li>
+        <li>Informes de estado periódicos</li>
+        <li>Soporte telefónico directo</li>
+      </ul>
+      <a href="#contacto" class="pricing-cta pricing-cta-solid">Contratar ahora</a>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-label">Proyecto llave en mano</div>
+      <div class="price">
+        <div class="price-amount">Desde <small>1.200€</small></div>
+        <div class="price-note">Presupuesto cerrado según complejidad</div>
+      </div>
+      <ul class="pricing-features">
+        <li>Instalación física completa</li>
+        <li>Configuración de toda la red</li>
+        <li>Certificación de cableado</li>
+        <li>Documentación técnica incluida</li>
+        <li>Garantía de instalación 2 años</li>
+      </ul>
+      <a href="#contacto" class="pricing-cta pricing-cta-outline">Pedir presupuesto</a>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ NOSOTROS -->
+<section id="nosotros">
+  <div class="why-grid">
+    <div class="why-text">
+      <div class="section-label">// por qué redex</div>
+      <h2>El técnico que conoce tu negocio, no solo tu router</h2>
+      <p class="section-intro">A diferencia de las grandes consultoras, en RedEX hablas directamente con el ingeniero responsable. Sin centralitas, sin esperas, sin intermediarios.</p>
+      <ul class="why-list reveal">
+        <li class="why-item">
+          <div class="why-num">01</div>
+          <div>
+            <h4>Especialización ASIR certificada</h4>
+            <p>Formación en administración de sistemas y redes. Implementamos soluciones que la competencia local simplemente no puede ofrecer.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-num">02</div>
+          <div>
+            <h4>Proactividad real, no marketing</h4>
+            <p>Nuestro software RMM genera alertas antes de que haya caídas. Resolvemos mientras tú sigues trabajando.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-num">03</div>
+          <div>
+            <h4>Seguridad RGPD incluida de serie</h4>
+            <p>Todas nuestras instalaciones cumplen con los estándares de protección de datos. Sin extras ocultos.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-num">04</div>
+          <div>
+            <h4>Precio justo, valor máximo</h4>
+            <p>Nivel enterprise, precio PYME. Trabajamos con los mismos fabricantes que las grandes consultoras pero sin su estructura de costes.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-visual reveal">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dot" style="background:#ff5f57"></div>
+          <div class="terminal-dot" style="background:#febc2e"></div>
+          <div class="terminal-dot" style="background:#28c840"></div>
+          <span style="color:#4a5568;font-size:0.75rem;margin-left:8px">redex@monitor:~$</span>
+        </div>
+        <div class="terminal-body">
+          <div class="t-dim"># Sistema de monitorización activo</div>
+          <div><span class="t-blue">$ </span><span class="t-white">redex-monitor --status all</span></div>
+          <br>
+          <div><span class="t-dim">[</span><span class="t-green">✓</span><span class="t-dim">]</span> Firewall Fortinet — <span class="t-green">ONLINE</span></div>
+          <div><span class="t-dim">[</span><span class="t-green">✓</span><span class="t-dim">]</span> Switch L3 core — <span class="t-green">98.7% uptime</span></div>
+          <div><span class="t-dim">[</span><span class="t-green">✓</span><span class="t-dim">]</span> VPN tunnel x3 — <span class="t-green">ACTIVAS</span></div>
+          <div><span class="t-dim">[</span><span class="t-green">✓</span><span class="t-dim">]</span> Backup 3-2-1 — <span class="t-green">HOY 03:00</span></div>
+          <div><span class="t-dim">[</span><span class="t-orange">!</span><span class="t-dim">]</span> Saturación WiFi AP-03 — <span class="t-orange">RESOLVIENDO...</span></div>
+          <br>
+          <div class="t-dim">→ Incidencia detectada antes que el cliente.</div>
+          <div class="t-dim">→ Resolución estimada: 12 min.</div>
+          <br>
+          <div><span class="t-blue">$ </span><span class="t-white">_</span><span style="animation:blink 1s infinite;display:inline-block">▌</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONAS -->
+<section id="zonas">
+  <div class="section-label">// cobertura</div>
+  <h2>Servicio presencial en toda Extremadura</h2>
+  <p class="section-intro">Con sede en Cáceres y desplazamientos incluidos en el precio para el área metropolitana. Soporte remoto disponible para toda la región.</p>
+  <div class="zones-grid reveal">
+    <span class="zone-pill active">📍 Cáceres (sede)</span>
+    <span class="zone-pill">Don Benito</span>
+    <span class="zone-pill">Villanueva de la Serena</span>
+    <span class="zone-pill">Mérida</span>
+    <span class="zone-pill">Badajoz</span>
+    <span class="zone-pill">Plasencia</span>
+    <span class="zone-pill">Navalmoral de la Mata</span>
+    <span class="zone-pill">Vegas Altas</span>
+    <span class="zone-pill">Trujillo</span>
+    <span class="zone-pill">Miajadas</span>
+    <span class="zone-pill">Montijo</span>
+    <span class="zone-pill">Resto de Extremadura →</span>
+  </div>
+  <p style="margin-top:1.5rem;font-size:0.85rem;color:var(--grey);">¿Tu empresa está fuera de esta lista? <a href="#contacto" style="color:var(--blue-bright);text-decoration:none;">Consúltanos igualmente →</a></p>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-label">// contacto</div>
+  <h2>Comienza con una auditoría gratuita</h2>
+  <p class="section-intro">Las primeras 10 empresas que contacten reciben una auditoría de seguridad y rendimiento de red sin coste. Sin compromiso.</p>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Hablemos de tu infraestructura</h3>
+      <p>Rellena el formulario y nos ponemos en contacto en menos de 24 horas para agendar la visita técnica inicial.</p>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value">info@redex.es</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-item-label">Teléfono / WhatsApp</div>
+          <div class="contact-item-value">+34 XXX XXX XXX</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Sede</div>
+          <div class="contact-item-value">Cáceres, Extremadura</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-item-label">Horario de atención</div>
+          <div class="contact-item-value">Lun–Vie, 08:00–16:00</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <form id="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="empresa">Empresa</label>
+            <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="tu@empresa.com" required>
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="600 000 000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="servicio">¿Qué necesitas?</label>
+          <select id="servicio" name="servicio">
+            <option value="">Selecciona un servicio...</option>
+            <option>Auditoría gratuita de red</option>
+            <option>Contrato de mantenimiento SLA</option>
+            <option>Instalación de red nueva</option>
+            <option>Ciberseguridad y firewall</option>
+            <option>VPN / Teletrabajo seguro</option>
+            <option>Servidores y nube</option>
+            <option>Otro / No sé, necesito asesoramiento</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mensaje">Cuéntanos más (opcional)</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Describe brevemente tu infraestructura actual o el problema que tienes..."></textarea>
+        </div>
+        <button type="submit" class="form-submit" id="submit-btn">
+          Enviar solicitud →
+        </button>
+        <p class="form-note">🔒 Tus datos están protegidos según el RGPD. No compartimos información con terceros.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#inicio" class="logo">
+        <div class="logo-icon"></div>
+        Red<span>EX</span>
+      </a>
+      <p>Soluciones de Conectividad Avanzada para PYMES en Cáceres y Extremadura. Especialistas en redes, ciberseguridad y soporte TI proactivo.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#servicios">Instalación de redes</a></li>
+        <li><a href="#servicios">Ciberseguridad</a></li>
+        <li><a href="#servicios">Monitorización 24/7</a></li>
+        <li><a href="#servicios">VPN y teletrabajo</a></li>
+        <li><a href="#servicios">Servidores y nube</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#nosotros">Sobre RedEX</a></li>
+        <li><a href="#proceso">Cómo trabajamos</a></li>
+        <li><a href="#precios">Tarifas</a></li>
+        <li><a href="#zonas">Zonas de cobertura</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="mailto:info@redex.es">info@redex.es</a></li>
+        <li><a href="#contacto">Auditoría gratuita</a></li>
+        <li><a href="#contacto">Solicitar presupuesto</a></li>
+        <li><a href="https://linkedin.com" target="_blank">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 RedEX – Soluciones de Conectividad Avanzada · Andrés Martín Díaz · Cáceres</p>
+    <div class="footer-legal">
+      <a href="#">Aviso legal</a>
+      <a href="#">Política de privacidad</a>
+      <a href="#">Política de cookies</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+</style>
+
+<script>
+  // NAV HAMBURGER
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  hamburger.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+  });
+
+  function closeMobileNav() {
+    mobileNav.classList.remove('open');
+  }
+
+  // SCROLL REVEAL
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // NAV ACTIVE LINK
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 100;
+      if (window.scrollY >= top) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.style.color = '';
+      if (link.getAttribute('href') === '#' + current) {
+        link.style.color = '#ffffff';
+      }
+    });
+  });
+
+  // FORM SUBMIT
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.textContent = '✓ Solicitud enviada';
+    btn.style.background = '#059669';
+    btn.disabled = true;
+    // Aquí conecta con tu backend, EmailJS, Formspree, etc.
+    // Ejemplo con Formspree: fetch('https://formspree.io/f/TU_ID', { method: 'POST', body: new FormData(e.target) })
+  }
+</script>
+</body>
+</html>

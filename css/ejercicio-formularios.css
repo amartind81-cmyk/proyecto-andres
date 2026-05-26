@@ -45,7 +45,7 @@
             display: block;
         }
 
-        input[type="text"], input[type="tel"], select, textarea {
+        input[type="text"], input[type="tel"], input[type="email"], select, textarea {
             width: 100%;
             padding: 8px;
             margin-top: 6px;
@@ -64,3 +64,6 @@
             color: white;
             cursor: pointer;
         }
+
+        
+        

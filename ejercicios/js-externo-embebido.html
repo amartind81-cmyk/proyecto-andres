@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript embebido</title>
+    <script src="./../javaScript/miprimerjs.js "></script>
+</head>
+<body>
+    <script>
+        alert('Hola es martes "Andrés"' + edad + 'es tu edad')
+        document.write('el nombre es '+ myName+'<h1>es mi nombre</h1>');
+        document.write('la edad es ' + edad)
+        document.write('<br>' +pi);
+        function saludar (){
+            console.log("Hola");
+            window.alert("Hola") //alert necesita un navegador para funcionar
+            document.write('<br>'+"Hola de la funcion saludar"); //document.write necesita un navegador para funcionar
+        }
+
+        saludar();
+
+        //funciones que devuelven resultados
+        let num1=1, num2=2;  //num1 y num2 son argumentos
+        function sumar(a,b){  //a y b son parametros
+            return sumar=a+b;
+        }
+        //document.write('<br>la suma es: \n' + sumar(num1,num2));
+        //document.write('<br>la suma \n es ' + sumar(num1,num2));
+        let suma = sumar(num1,num2);
+        document.write (`<br> La suma ${num1} <br> y ${num2} es ${suma}`);
+        console.log (`<br> La suma ${num1} \n <br> y ${num2} es ${suma}`);
+
+
+    </script>
+    
+</body>
+</html>                 

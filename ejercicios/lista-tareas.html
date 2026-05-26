@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Tareas PRO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./../css/ejercicio-lista-tareas.css">
+  
+</head>
+
+<body>
+  <div class="app">
+
+    <div class="header">
+      <div class="title">
+        <h1>⚡ TaskFlow Pro</h1>
+        <p>Organiza tu productividad de forma elegante.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat-box">
+          <h2 id="totalTasks">0</h2>
+          <span>Total</span>
+        </div>
+
+        <div class="stat-box">
+          <h2 id="completedTasks">0</h2>
+          <span>Completadas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-input">
+      <input type="text" id="taskInput" placeholder="Añade una nueva tarea..." />
+      <button class="add-btn" onclick="addTask()">Añadir</button>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('all', this)">Todas</button>
+      <button class="filter-btn" onclick="setFilter('pending', this)">Pendientes</button>
+      <button class="filter-btn" onclick="setFilter('completed', this)">Completadas</button>
+    </div>
+
+    <div class="task-list" id="taskList"></div>
+
+    <div class="empty" id="emptyMessage">
+      🚀 No tienes tareas todavía.
+    </div>
+
+    <div class="footer">
+      <span id="taskCounter">0 tareas pendientes</span>
+      <button class="clear-btn" onclick="clearCompleted()">Eliminar completadas</button>
+    </div>
+  </div>
+
+  <script src="./../javaScript/lista-tareas.js"></script>
+   
+</body>
+</html>
